@@ -13,13 +13,13 @@ val keystorePath: String? = System.getenv("KEYSTORE_PATH")?.takeIf { it.isNotEmp
 val keystorePassword: String? = System.getenv("KEY_PASSWORD")
 
 android {
-    namespace = "doonv.jettop"
+    namespace = "doonv.topaz"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
-        applicationId = "doonv.jettop"
+        applicationId = "doonv.topaz"
         minSdk = 29
         targetSdk = 37
         versionCode = 1

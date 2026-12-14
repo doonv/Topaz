@@ -13,7 +13,7 @@
         android:localeConfig="@xml/locales_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.JetTop"
+        android:theme="@style/Theme.Topaz"
         tools:targetApi="33">
         <meta-data
             android:name="firebase_messaging_installation_id_enabled"
@@ -25,7 +25,7 @@
             android:name="firebase_messaging_notification_delegation_enabled"
             android:value="false" />
         <service
-            android:name=".JetTopMessagingService"
+            android:name=".TopazMessagingService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
@@ -34,7 +34,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.JetTop"
+            android:theme="@style/Theme.Topaz"
             android:windowSoftInputMode="adjustResize"
             android:launchMode="singleTop">
             <intent-filter>

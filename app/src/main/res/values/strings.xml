@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">JetTop</string>
+    <string name="app_name">Topaz</string>
     <string name="error_message">Error</string>
     <string name="retry">Retry</string>
     <string name="no_data">No data</string>
@@ -68,7 +68,7 @@
     <string name="fix_message_contrast_description">Adjusts colors that are hard to read, especially in dark mode.</string>
     <string name="dates">Dates</string>
     <string name="notifications">Notifications</string>
-    <string name="notifications_description">Receive messages and school updates. Enabling this may move notifications from the official WebTop app to JetTop.</string>
+    <string name="notifications_description">Receive messages and school updates. Enabling this may move notifications from the official WebTop app to Topaz.</string>
     <string name="date_type_gregorian">Gregorian</string>
     <string name="date_type_hebrew">Hebrew</string>
     <string name="channel_messages">Messages</string>

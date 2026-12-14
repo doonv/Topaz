@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "JetTop"
+rootProject.name = "Topaz"
 include(":app")

@@ -1,12 +1,13 @@
-# JetTop
+# Topaz
 
 > [!WARNING]
-> JetTop is very much unfinished. Many features don't work or don't exist at all.
+> Topaz is very much unfinished. Many features don't work or don't exist at all.
 > See [below](#features) for what *is* implemented.
 
-Built with **Jet**pack Compose and Material 3 Expressive, *JetTop* is a free and open source
-alternative to the [Web**Top** Android app](https://play.google.com/store/apps/details?id=com.smartschool.webtop). It's
-what the official app should have been: native, fast, and usable offline.
+*Topaz* is a free and open source alternative to the
+[WebTop Android app](https://play.google.com/store/apps/details?id=com.smartschool.webtop).
+Built with Jetpack Compose and Material 3 Expressive, it's what the official app should have been:
+native, fast, and usable offline.
 
 <p align="center">
   <picture>
@@ -40,7 +41,7 @@ what the official app should have been: native, fast, and usable offline.
 
 ## Installation
 
-[Download the latest build zip from GitHub Actions](https://nightly.link/doonv/JetTop/workflows/android/main/app-release.zip),
+[Download the latest build zip from GitHub Actions](https://nightly.link/doonv/Topaz/workflows/android/main/app-release.zip),
 extract it, and install the extracted APK.
 
 ## Features
@@ -51,7 +52,7 @@ extract it, and install the extracted APK.
 - [x] Better login
   - No Captcha required
   - No relogin required every single launch
-    - Did you know they had an unused `rememberMe` flag in their login API this whole time?
+    - Did you know WebTop had an unused `rememberMe` flag in their login API this whole time?
 - [x] Schedule
   - With identical lesson colors to official app/website
   - [ ] Rules
@@ -60,7 +61,7 @@ extract it, and install the extracted APK.
   - [x] Details
     - [ ] Action buttons
     - [x] Contrast fix
-      - Should fix yellow highlights and such having awful contrast in dark mode.
+      - Fixes fix yellow highlights and such having awful contrast in dark mode.
   - [x] Downloads
   - [ ] Folders
   - [ ] Filters
