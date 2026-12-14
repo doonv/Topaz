@@ -112,7 +112,7 @@ class TopazMessagingService : FirebaseMessagingService() {
 
         val notification =
             NotificationCompat.Builder(this, destination.channel.id)
-                .setSmallIcon(android.R.drawable.stat_notify_chat)
+                .setSmallIcon(R.drawable.ic_stat_topaz)
                 .setContentTitle(title)
                 .setContentText(body)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(body))

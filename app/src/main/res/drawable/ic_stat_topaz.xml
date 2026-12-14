@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:translateX="-4"
+        android:translateY="-5.9098"
+        android:scaleX="0.0625"
+        android:scaleY="0.0625">
+        <path
+            android:pathData="M173.463,256 L173.463,322.03 L256,355.045 L338.537,322.03 L338.537,256"
+            android:strokeWidth="20"
+            android:strokeMiterLimit="10"
+            android:strokeColor="#FFFFFFFF" />
+        <path
+            android:pathData="M256,156.955 L421.074,222.985 L256,289.015 L90.926,222.985 Z"
+            android:strokeWidth="20"
+            android:strokeMiterLimit="10"
+            android:strokeColor="#FFFFFFFF" />
+        <path
+            android:pathData="M256,195.355 L325.074,222.985 L256,250.615 L186.926,222.985 Z"
+            android:strokeWidth="20"
+            android:strokeMiterLimit="10"
+            android:strokeColor="#FFFFFFFF" />
+        <path
+            android:pathData="M256,156.955 L256,195.355 M256,250.615 L256,289.015 M90.926,222.985 L186.926,222.985 M325.074,222.985 L421.074,222.985"
+            android:strokeWidth="20"
+            android:strokeMiterLimit="10"
+            android:strokeColor="#FFFFFFFF" />
+        <path
+            android:pathData="M379.148,222.985 L379.148,330.283"
+            android:strokeWidth="20"
+            android:strokeMiterLimit="10"
+            android:strokeColor="#FFFFFFFF" />
+        <path
+            android:pathData="M379.148,330.283 L403.909,355.045 L379.148,404.567 L354.387,355.045 Z"
+            android:strokeWidth="20"
+            android:strokeMiterLimit="10"
+            android:strokeColor="#FFFFFFFF" />
+    </group>
+</vector>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="topaz-icon" width="512" height="512" version="1.1" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd">
+ <sodipodi:namedview inkscape:current-layer="layer-artwork" inkscape:document-units="px" pagecolor="#ffffff" showgrid="false"/>
+ <g id="layer-background" inkscape:groupmode="layer" inkscape:label="Background">
+  <rect id="background" width="512" height="512" fill="#D35F01"/>
+ </g>
+ <g id="layer-artwork" transform="matrix(1.07 0 0 1.07 -17.92 -36.305)" fill="none" stroke="#FFF6EA" stroke-miterlimit="10" stroke-width="20" inkscape:groupmode="layer" inkscape:label="Artwork">
+  <path id="cap-base" d="M173.463,256 L173.463,322.03 L256,355.045 L338.537,322.03 L338.537,256" inkscape:label="Cap base"/>
+  <path id="board-outline" d="M256,156.955 L421.074,222.985 L256,289.015 L90.926,222.985 Z" inkscape:label="Board outline"/>
+  <path id="board-table" d="M256,195.355 L325.074,222.985 L256,250.615 L186.926,222.985 Z" inkscape:label="Board table facet"/>
+  <path id="board-facet-lines" d="M256,156.955 L256,195.355 M256,250.615 L256,289.015 M90.926,222.985 L186.926,222.985 M325.074,222.985 L421.074,222.985" inkscape:label="Board facet lines"/>
+  <path id="tassel-cord" d="M379.148,222.985 L379.148,330.283" inkscape:label="Tassel cord"/>
+  <path id="tassel-gem" d="M379.148,330.283 L403.909,355.045 L379.148,404.567 L354.387,355.045 Z" inkscape:label="Tassel gem"/>
+ </g>
+</svg>
