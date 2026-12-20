@@ -39,8 +39,8 @@ private const val TAG = "TopazFCM"
 enum class Channel(val id: String, @param:StringRes val channelName: Int, val importance: Int) {
     Messages("messages", R.string.channel_messages, NotificationManager.IMPORTANCE_HIGH),
     Events("discipline_events", R.string.discipline_events, NotificationManager.IMPORTANCE_HIGH),
-    //    Schedule("schedule", R.string.channel_schedule, NotificationManager.IMPORTANCE_HIGH),
-//    Grades("grades", R.string.channel_grades, NotificationManager.IMPORTANCE_DEFAULT),
+    Schedule("schedule", R.string.channel_schedule, NotificationManager.IMPORTANCE_HIGH),
+    Grades("grades", R.string.channel_grades, NotificationManager.IMPORTANCE_DEFAULT),
     Other("other", R.string.channel_other, NotificationManager.IMPORTANCE_HIGH),
 }
 

@@ -330,6 +330,21 @@ fun HomeScaffold(
                     )
                 }
 
+                NotificationDestination.Schedule -> {
+                    navController.navigate(MainRoute) {
+                        popUpTo(navController.graph.findStartDestination().id)
+                        launchSingleTop = true
+                    }
+                }
+
+                NotificationDestination.Grade -> {
+                    navController.navigate(StudentCardRoute.Menu) {
+                        popUpTo(navController.graph.findStartDestination().id)
+                        launchSingleTop = true
+                    }
+                    navController.navigate(StudentCardRoute.OngoingGrades)
+                }
+
                 is NotificationDestination.Unknown -> {
                     val result = host.showSnackbar(unknownNotificationText, copyText)
                     when (result) {

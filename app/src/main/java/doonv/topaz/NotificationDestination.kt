@@ -14,6 +14,14 @@ sealed interface NotificationDestination {
         override val channel = Channel.Events
     }
 
+    data object Schedule : NotificationDestination {
+        override val channel = Channel.Schedule
+    }
+
+    data object Grade : NotificationDestination {
+        override val channel = Channel.Grades
+    }
+
     data class Unknown(val url: String) : NotificationDestination {
         override val channel = Channel.Other
 
@@ -50,7 +58,8 @@ sealed interface NotificationDestination {
                     date = httpUrl.queryParameter("date") ?: return unknown,
                     hour = httpUrl.queryParameter("hour")?.toIntOrNull() ?: return unknown
                 )
-
+                listOf("student_card", "6") -> Grade
+                listOf("timetablechanges") -> Schedule
                 else -> unknown
             }
         }
