@@ -41,12 +41,14 @@ fun NavGraphBuilder.studentCardGraph(
         composable<StudentCardRoute.Accommodations> { }
         composable<StudentCardRoute.PrivateLessons> { }
         composable<StudentCardRoute.SubmissionAndExamGrades> { }
-        composable<StudentCardRoute.OngoingGrades> {
+        composable<StudentCardRoute.OngoingGrades> { entry ->
+            val route = entry.toRoute<StudentCardRoute.OngoingGrades>()
             OngoingGradesScreen(
                 modifier = modifier,
                 vm = ongoingGradesVm,
                 settingsVm = pupilCardSettingsVm,
-                onBack = onBack
+                onBack = onBack,
+                highlightEvaluationId = route.highlightEvaluationId,
             )
         }
     }
@@ -80,5 +82,5 @@ sealed interface StudentCardRoute {
     data object SubmissionAndExamGrades : StudentCardRoute
 
     @Serializable
-    data object OngoingGrades : StudentCardRoute
+    data class OngoingGrades(val highlightEvaluationId: Int? = null) : StudentCardRoute
 }

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuPopup
@@ -30,9 +31,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,8 +51,10 @@ import doonv.topaz.data.PupilCardDivision
 import doonv.topaz.data.PupilCardSettings
 import doonv.topaz.ui.components.DotSeparatedText
 import doonv.topaz.ui.components.ExpressivePullToRefreshBox
+import doonv.topaz.ui.components.flashHighlight
 import doonv.topaz.ui.components.UiStateContent
 import doonv.topaz.ui.components.uiStateContent
+import doonv.topaz.ui.UiState
 import doonv.topaz.ui.formatYear
 import doonv.topaz.ui.rememberFullDateFormatter
 import doonv.topaz.ui.theme.Symbols
@@ -65,8 +70,21 @@ fun OngoingGradesScreen(
     vm: OngoingGradesViewModel,
     settingsVm: PupilCardSettingsViewModel,
     onBack: () -> Unit,
+    highlightEvaluationId: Int? = null,
 ) {
     val gradesState by vm.sortedGrades.collectAsStateWithLifecycle()
+    var highlightHandled by rememberSaveable { mutableStateOf(false) }
+    val target = if (highlightHandled || highlightEvaluationId == null) null else
+        (gradesState as? UiState.Success)?.data?.firstOrNull {
+            it.evaluationID == highlightEvaluationId
+        }
+    val listState = rememberLazyListState()
+    if (target != null) {
+        LaunchedEffect(target) {
+            val index = (gradesState as UiState.Success).data.indexOf(target)
+            listState.animateScrollToItem(index + 1)
+        }
+    }
     val settingsState by settingsVm.state.collectAsStateWithLifecycle()
     val divisions by vm.divisions.collectAsStateWithLifecycle()
     val sortOrder by vm.sortOrder.collectAsStateWithLifecycle()
@@ -106,6 +124,7 @@ fun OngoingGradesScreen(
             ) { settings ->
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
+                    state = listState,
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
@@ -121,7 +140,11 @@ fun OngoingGradesScreen(
                             item { Text(stringResource(R.string.no_data)) }
                         }
                         items(grades) { grade ->
-                            GradeCard(grade)
+                            GradeCard(
+                                grade,
+                                highlighted = grade == target,
+                                onHighlightFinished = { highlightHandled = true },
+                            )
                         }
                     }
                 }
@@ -198,12 +221,22 @@ private fun GradeChips(
 }
 
 @Composable
-private fun GradeCard(grade: Grade) {
+private fun GradeCard(
+    grade: Grade,
+    highlighted: Boolean = false,
+    onHighlightFinished: () -> Unit = {},
+) {
     val dateFormatter = rememberFullDateFormatter()
 
     Card {
         Row(
             modifier = Modifier
+                .then(
+                    if (highlighted) Modifier.flashHighlight(
+                        color = MaterialTheme.colorScheme.primary,
+                        onFinished = onHighlightFinished,
+                    ) else Modifier
+                )
                 .padding(8.dp)
                 .fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),

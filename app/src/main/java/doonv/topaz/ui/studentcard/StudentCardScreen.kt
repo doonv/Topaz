@@ -99,7 +99,7 @@ fun StudentCardScreen(
                 MenuTile(
                     R.string.ongoing_grades,
                     Symbols.Filled.Grading32,
-                    StudentCardRoute.OngoingGrades
+                    StudentCardRoute.OngoingGrades()
                 ),
             ),
             onNavigate = onNavigate,

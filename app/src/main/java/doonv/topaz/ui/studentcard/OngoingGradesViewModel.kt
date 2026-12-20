@@ -242,4 +242,9 @@ class OngoingGradesViewModel(
     override fun refresh() {
         refreshRequests.tryEmit(Unit)
     }
+
+    fun selectCurrentYear(divisionId: Int?) {
+        if (divisionId != null) selectedDivisionId.value = divisionId
+        cardSettingsRepo.events.value?.data?.currentStudyYear?.let { selectedYear.value = it }
+    }
 }

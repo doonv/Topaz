@@ -337,12 +337,17 @@ fun HomeScaffold(
                     }
                 }
 
-                NotificationDestination.Grade -> {
+                is NotificationDestination.Grade -> {
+                    ongoingGradesVm.selectCurrentYear(pendingDestination.divisionId)
                     navController.navigate(StudentCardRoute.Menu) {
                         popUpTo(navController.graph.findStartDestination().id)
                         launchSingleTop = true
                     }
-                    navController.navigate(StudentCardRoute.OngoingGrades)
+                    navController.navigate(
+                        StudentCardRoute.OngoingGrades(
+                            highlightEvaluationId = pendingDestination.evaluationId
+                        )
+                    )
                 }
 
                 is NotificationDestination.Unknown -> {

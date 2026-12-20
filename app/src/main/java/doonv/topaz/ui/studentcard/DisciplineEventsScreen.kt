@@ -1,7 +1,5 @@
 package doonv.topaz.ui.studentcard
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -38,10 +36,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -56,6 +50,7 @@ import doonv.topaz.data.DisciplineEvent
 import doonv.topaz.data.DisciplineEvents
 import doonv.topaz.ui.components.ExpressivePullToRefreshBox
 import doonv.topaz.ui.components.TitleContentCard
+import doonv.topaz.ui.components.flashHighlight
 import doonv.topaz.ui.components.UiStateContent
 import doonv.topaz.ui.rememberFullDateFormatter
 import doonv.topaz.ui.theme.Symbols
@@ -207,24 +202,12 @@ fun DisciplineEventsCard(
                     if (index != 0)
                         HorizontalDivider()
                     val modifier = if (target != null && event.eventId == target.eventId) {
-                        val alpha = remember { Animatable(0f) }
-                        LaunchedEffect(Unit) {
-                            repeat(3) {
-                                alpha.animateTo(0.25f, tween(250))
-                                alpha.animateTo(0f, tween(250))
-                            }
-                            onHighlightFinished()
-                        }
-                        val color = MaterialTheme.colorScheme.primary
-                        Modifier.drawBehind {
-                            val inset = 5.dp.toPx()
-                            drawRoundRect(
-                                color = color.copy(alpha = alpha.value),
-                                topLeft = Offset(-inset, -inset),
-                                size = Size(size.width + inset * 2, size.height + inset * 2),
-                                cornerRadius = CornerRadius(12.dp.toPx()),
-                            )
-                        }
+                        Modifier.flashHighlight(
+                            color = MaterialTheme.colorScheme.primary,
+                            inset = 5.dp,
+                            cornerRadius = 12.dp,
+                            onFinished = onHighlightFinished,
+                        )
                     } else {
                         Modifier
                     }
