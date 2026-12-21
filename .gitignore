@@ -3,6 +3,7 @@
 /local.properties
 /.idea/*
 !/.idea/.gitignore
+!/.idea/icon.svg
 !/.idea/codeStyles/
 !/.idea/inspectionProfiles/
 .DS_Store
