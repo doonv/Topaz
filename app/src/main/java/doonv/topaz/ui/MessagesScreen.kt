@@ -14,7 +14,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.AppBarWithSearch
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExpandedFullScreenContainedSearchBar
@@ -23,7 +22,6 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
@@ -61,7 +59,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
@@ -102,12 +99,10 @@ fun MessagesScreen(
             },
             modifier = Modifier.padding(innerPadding),
         ) {
-            val contentState = when (val refresh = lazyPagingItems.loadState.refresh) {
-                is LoadState.Loading if lazyPagingItems.itemCount == 0 -> UiState.Loading
-                is LoadState.Error -> UiState.Error(refresh.error)
-                else -> UiState.Success(Unit)
-            }
-            UiStateContent(state = contentState, onRetry = lazyPagingItems::retry) {
+            UiStateContent(
+                state = lazyPagingItems.toUiState(),
+                onRetry = lazyPagingItems::retry,
+            ) {
                 MessagesList(
                     lazyPagingItems,
                     vm,
@@ -119,6 +114,13 @@ fun MessagesScreen(
         }
     }
 }
+
+private fun LazyPagingItems<*>.toUiState(): UiState<Unit> =
+    when (val refresh = loadState.refresh) {
+        is LoadState.Loading if itemCount == 0 -> UiState.Loading
+        is LoadState.Error -> UiState.Error(refresh.error)
+        else -> UiState.Success(Unit)
+    }
 
 @Composable
 private fun MessagesList(
@@ -340,69 +342,39 @@ private fun MessagesTopBar(
     ) {
         val lazyPagingItems = vm.searchMessages.collectAsLazyPagingItems()
         val query = textFieldState.text
-        val s = lazyPagingItems.loadState.refresh
-        when {
-            query.isBlank() -> {}
-            s is LoadState.Loading && lazyPagingItems.itemCount == 0 -> Box(
-                Modifier.fillMaxSize(), contentAlignment = Alignment.Center
-            ) { LoadingIndicator() }
-
-            s is LoadState.Error -> Column(
-                Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally,
+        if (query.isNotBlank()) {
+            UiStateContent(
+                state = lazyPagingItems.toUiState(),
+                onRetry = lazyPagingItems::retry,
             ) {
-                Column(Modifier.fillMaxWidth(0.8f)) {
-                    Text(
-                        stringResource(R.string.error_message),
-                        fontSize = 32.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.error
-                    )
-                    Text(
-                        s.error.localizedMessage ?: s.error.message ?: s.error.toString(),
-                        color = MaterialTheme.colorScheme.error
-                    )
-                    Button(
-                        onClick = { lazyPagingItems.retry() },
-                        modifier = Modifier.padding(top = 8.dp)
-                    ) {
-                        Text(stringResource(R.string.retry))
-                    }
-                }
-            }
+                if (lazyPagingItems.itemCount == 0) {
+                    val template = stringResource(R.string.no_results)
+                    val parts = template.split($$"%1$s", limit = 2)
 
-            s is LoadState.NotLoading && lazyPagingItems.itemCount == 0 -> {
-                val template = stringResource(R.string.no_results)
-                val parts = template.split($$"%1$s", limit = 2)
-
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(
-                        buildAnnotatedString {
-                            append(parts[0])
-                            withStyle(
-                                SpanStyle(fontWeight = FontWeight.Bold)
-                            ) {
-                                append(query)
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text(
+                            buildAnnotatedString {
+                                append(parts[0])
+                                withStyle(
+                                    SpanStyle(fontWeight = FontWeight.Bold)
+                                ) {
+                                    append(query)
+                                }
+                                append(parts[1])
                             }
-                            append(parts[1])
-                        }
-                    )
-                }
-            }
-
-            else -> {
-                val queryString = query.toString()
-                key(queryString) {
-                    MessagesList(
-                        lazyPagingItems,
-                        vm,
-                        Modifier,
-                        onMessageClick,
-                        queryString
-                    )
+                        )
+                    }
+                } else {
+                    val queryString = query.toString()
+                    key(queryString) {
+                        MessagesList(
+                            lazyPagingItems,
+                            vm,
+                            Modifier,
+                            onMessageClick,
+                            queryString
+                        )
+                    }
                 }
             }
         }
